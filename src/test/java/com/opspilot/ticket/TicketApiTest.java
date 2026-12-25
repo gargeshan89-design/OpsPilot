@@ -24,7 +24,7 @@ public class TicketApiTest {
     void createAndReadsTicket() throws Exception {
     
       String location=  mvc.perform(post("/api/v1/tickets").contentType(MediaType.APPLICATION_JSON).content("""
-                {"title":"Login fails","priority":"HIGH"}
+                {"title":"Login fails","description":"test","priority":"HIGH"}
                 """)).
                 andExpect(status().isCreated()).
               andReturn().getResponse().getHeader("Location");
