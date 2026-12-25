@@ -1,8 +1,6 @@
 package com.opspilot.ticket.application;
 
-import com.opspilot.ticket.domain.Ticket;
 import com.opspilot.ticket.domain.*;
-import com.opspilot.ticket.domain.TicketNotFoundException;
 import com.opspilot.ticket.infrastructure.TicketRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -18,7 +16,7 @@ private final TicketRepository repository;
 @Transactional
 public Ticket create(UUID tenantId, String title, String description, Priority priority){
 
-    return repository.save(Ticket.open(tenantId,title,description,priority));
+    return repository.save(Ticket.open(tenantId,description,title,priority));
 }
 
 @Transactional(readOnly=true)
